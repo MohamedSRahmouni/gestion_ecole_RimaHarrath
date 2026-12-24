@@ -2,7 +2,7 @@ from .personne import Personne
 
 
 class Professeur(Personne):
-    """Un professeur est une personne qui enseigne des matières."""
+    """Un professeur est une personne qui enseigne des matieres."""
 
     def __init__(self, nom, age, matieres):
         super().__init__(nom, age)
@@ -16,7 +16,7 @@ class Professeur(Personne):
 
         if not self._matieres:
             raise ValueError(
-                "Un professeur doit avoir au moins une matière."
+                "Un professeur doit avoir au moins une matiere."
             )
 
     @property

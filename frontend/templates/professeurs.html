@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Professeurs — Gestion École{% endblock %}
+{% block title %}Professeurs — Gestion Ecole{% endblock %}
 {% block content %}
 
   <div class="page-header">
     <div>
       <h1>👨‍🏫 Professeurs</h1>
-      <p>{{ professeurs|length }} professeur(s) enseignent à l'École des Ingénieurs.</p>
+      <p>{{ professeurs|length }} professeur(s) enseignent a l'Ecole des Ingenieurs.</p>
     </div>
     <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter un professeur</a>
   </div>
@@ -19,13 +19,13 @@
     </div>
     <div class="card stat">
       <div class="stat-icon green">📖</div>
-      <span class="label">Matières enseignées</span>
+      <span class="label">Matieres enseignees</span>
       <span class="value">{{ total_matieres }}</span>
       <span class="hint">Toutes confondues</span>
     </div>
     <div class="card stat">
       <div class="stat-icon amber">⏱️</div>
-      <span class="label">Âge moyen</span>
+      <span class="label">Age moyen</span>
       <span class="value">{% if moyenne_age %}{{ moyenne_age }} <small>ans</small>{% else %}—{% endif %}</span>
       <span class="hint">Parmi les professeurs</span>
     </div>
@@ -34,7 +34,7 @@
   <!-- Cartes professeurs -->
   <section class="card">
     <h2>Liste des professeurs</h2>
-    <p class="subtitle">Matières enseignées — propriété <code>Professeur.matieres</code></p>
+    <p class="subtitle">Matieres enseignees — propriete <code>Professeur.matieres</code></p>
 
     {% if professeurs %}
       <div class="grid grid-2">
@@ -56,21 +56,21 @@
         {% endfor %}
       </div>
     {% else %}
-      <div class="empty"><span class="big">👨‍🏫</span>Aucun professeur enregistré.</div>
+      <div class="empty"><span class="big">👨‍🏫</span>Aucun professeur enregistre.</div>
     {% endif %}
   </section>
 
-  <!-- Tableau matières -->
+  <!-- Tableau matieres -->
   <section class="card">
-    <h2>Répartition des matières</h2>
+    <h2>Repartition des matieres</h2>
     <p class="subtitle">Qui enseigne quoi ?</p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Professeur</th>
-            <th>Âge</th>
-            <th>Matières</th>
+            <th>Age</th>
+            <th>Matieres</th>
             <th>Statut</th>
           </tr>
         </thead>

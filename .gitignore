@@ -1,7 +1,7 @@
 # Environnement Python local
 .venv/
 
-# Configuration locale (valeurs réelles — voir .env.example)
+# Configuration locale (valeurs reelles — voir .env.example)
 .env
 
 # Artefacts Python

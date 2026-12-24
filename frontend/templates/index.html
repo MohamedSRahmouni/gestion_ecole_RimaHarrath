@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Tableau de bord — Gestion École{% endblock %}
+{% block title %}Tableau de bord — Gestion Ecole{% endblock %}
 {% block content %}
 
   <div class="page-header">
     <div>
-      <h1>Bonjour, {{ etudiant.nom if etudiant else "étudiant" }} 👋</h1>
-      <p>Voici un résumé de ton année scolaire.</p>
+      <h1>Bonjour, {{ etudiant.nom if etudiant else "etudiant" }} 👋</h1>
+      <p>Voici un resume de ton annee scolaire.</p>
     </div>
     <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter une note</a>
   </div>
@@ -14,7 +14,7 @@
   <section class="grid grid-4">
     <div class="card stat">
       <div class="stat-icon">📊</div>
-      <span class="label">Moyenne générale</span>
+      <span class="label">Moyenne generale</span>
       <span class="value">
         {% if etudiant and etudiant.moyenne() is not none %}
           {{ "%.2f"|format(etudiant.moyenne()) }} <small>/ 20</small>
@@ -48,7 +48,7 @@
       <div class="stat-icon amber">📝</div>
       <span class="label">Nombre de notes</span>
       <span class="value">{{ etudiant.notes|length if etudiant else 0 }}</span>
-      <span class="hint">{{ etudiant.notes|length if etudiant else 0 }} matière(s) évaluée(s)</span>
+      <span class="hint">{{ etudiant.notes|length if etudiant else 0 }} matiere(s) evaluee(s)</span>
     </div>
 
     <div class="card stat">
@@ -57,16 +57,16 @@
       <span class="value">
         {% if rang %}{{ rang }}<small> / {{ total_classe }}</small>{% else %}—{% endif %}
       </span>
-      <span class="hint">{{ total_etudiants }} étudiants inscrits</span>
+      <span class="hint">{{ total_etudiants }} etudiants inscrits</span>
     </div>
   </section>
 
   <div class="grid grid-2">
 
-    <!-- Aperçu des notes -->
+    <!-- Apercu des notes -->
     <section class="card">
       <h2>Mes notes</h2>
-      <p class="subtitle">Aperçu des notes enregistrées par le module Python</p>
+      <p class="subtitle">Apercu des notes enregistrees par le module Python</p>
 
       {% if etudiant and etudiant.notes %}
         <div class="note-list">
@@ -83,7 +83,7 @@
           {% endfor %}
         </div>
       {% else %}
-        <div class="empty"><span class="big">🗂️</span>Aucune note enregistrée pour le moment.</div>
+        <div class="empty"><span class="big">🗂️</span>Aucune note enregistree pour le moment.</div>
       {% endif %}
 
       <div class="form-actions">
@@ -91,41 +91,41 @@
       </div>
     </section>
 
-    <!-- Profil + activité -->
+    <!-- Profil + activite -->
     <section class="grid" style="gap: 18px;">
 
       <div class="card">
         <div class="profile-head">
           <span class="avatar">{{ etudiant.nom|initiales if etudiant else "?" }}</span>
           <div>
-            <h2>{{ etudiant.nom if etudiant else "Étudiant" }}</h2>
-            <p>{{ etudiant.age ~ " ans" if etudiant else "—"}} — Étudiant inscrit</p>
+            <h2>{{ etudiant.nom if etudiant else "Etudiant" }}</h2>
+            <p>{{ etudiant.age ~ " ans" if etudiant else "—"}} — Etudiant inscrit</p>
           </div>
         </div>
         <div class="profile-meta">
-          <span class="badge blue">Filière : Génie Informatique</span>
-          <span class="badge gray">Année : 2025 / 2026</span>
+          <span class="badge blue">Filiere : Genie Informatique</span>
+          <span class="badge gray">Annee : 2025 / 2026</span>
           <span class="badge green">Statut : Actif</span>
         </div>
       </div>
 
       <div class="card">
-        <h2>Activité récente</h2>
-        <p class="subtitle">Dernières notes enregistrées</p>
+        <h2>Activite recente</h2>
+        <p class="subtitle">Dernieres notes enregistrees</p>
         {% if dernieres_notes %}
           <div class="activity">
             {% for matiere, note in dernieres_notes %}
               <div class="activity-item">
                 <span class="dot">📝</span>
                 <div class="text">
-                  <strong>Note ajoutée</strong> en {{ matiere }} — {{ "%.2f"|format(note) }}/20
-                  <div class="time">Enregistrée via l'interface</div>
+                  <strong>Note ajoutee</strong> en {{ matiere }} — {{ "%.2f"|format(note) }}/20
+                  <div class="time">Enregistree via l'interface</div>
                 </div>
               </div>
             {% endfor %}
           </div>
         {% else %}
-          <div class="empty"><span class="big">📭</span>Aucune activité.</div>
+          <div class="empty"><span class="big">📭</span>Aucune activite.</div>
         {% endif %}
       </div>
 
@@ -134,15 +134,15 @@
 
   <!-- Classement -->
   <section class="card">
-    <h2>Top étudiants</h2>
-    <p class="subtitle">Classement calculé par <code>Ecole.moyenne_generale()</code> et <code>Etudiant.moyenne()</code></p>
+    <h2>Top etudiants</h2>
+    <p class="subtitle">Classement calcule par <code>Ecole.moyenne_generale()</code> et <code>Etudiant.moyenne()</code></p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>#</th>
-            <th>Étudiant</th>
-            <th>Âge</th>
+            <th>Etudiant</th>
+            <th>Age</th>
             <th>Moyenne</th>
             <th>Statut</th>
           </tr>
@@ -162,7 +162,7 @@
               <td><span class="badge {{ etu.moyenne()|badge_niveau }}">{{ etu.moyenne()|appreciation }}</span></td>
             </tr>
           {% else %}
-            <tr><td colspan="5" class="empty">Aucun étudiant noté pour le moment.</td></tr>
+            <tr><td colspan="5" class="empty">Aucun etudiant note pour le moment.</td></tr>
           {% endfor %}
         </tbody>
       </table>

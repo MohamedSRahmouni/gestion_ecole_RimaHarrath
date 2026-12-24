@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Ajouter — Gestion École{% endblock %}
+{% block title %}Ajouter — Gestion Ecole{% endblock %}
 {% block content %}
 
   <div class="page-header">
     <div>
       <h1>➕ Ajouter</h1>
-      <p>Inscrire un étudiant, un professeur ou enregistrer une note — envoyé au module Python.</p>
+      <p>Inscrire un etudiant, un professeur ou enregistrer une note — envoye au module Python.</p>
     </div>
   </div>
 
   <div class="grid grid-3">
 
-    <!-- Formulaire étudiant -->
+    <!-- Formulaire etudiant -->
     <section class="card">
-      <h2>👤 Nouvel étudiant</h2>
-      <p class="subtitle">Crée un objet <code>Etudiant(nom, age)</code></p>
+      <h2>👤 Nouvel etudiant</h2>
+      <p class="subtitle">Cree un objet <code>Etudiant(nom, age)</code></p>
 
       <form class="form-grid" method="post" action="{{ url_for('ajouter_etudiant') }}">
         <div class="form-group">
@@ -24,22 +24,22 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label for="etudiant-age">Âge</label>
+            <label for="etudiant-age">Age</label>
             <input type="number" id="etudiant-age" name="age" min="3" max="100" placeholder="Ex : 21" required>
             <span class="help">Entre 3 et 100 ans</span>
           </div>
           <div class="form-group">
-            <label for="etudiant-filiere">Filière</label>
+            <label for="etudiant-filiere">Filiere</label>
             <select id="etudiant-filiere" name="filiere">
-              <option>Génie Informatique</option>
-              <option>Génie Électrique</option>
-              <option>Génie Mécanique</option>
+              <option>Genie Informatique</option>
+              <option>Genie Electrique</option>
+              <option>Genie Mecanique</option>
             </select>
           </div>
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-block">Ajouter l'étudiant</button>
+          <button type="submit" class="btn btn-primary btn-block">Ajouter l'etudiant</button>
         </div>
       </form>
     </section>
@@ -47,7 +47,7 @@
     <!-- Formulaire professeur -->
     <section class="card">
       <h2>👨‍🏫 Nouveau professeur</h2>
-      <p class="subtitle">Crée un objet <code>Professeur(nom, age, matieres)</code></p>
+      <p class="subtitle">Cree un objet <code>Professeur(nom, age, matieres)</code></p>
 
       <form class="form-grid" method="post" action="{{ url_for('ajouter_professeur') }}">
         <div class="form-group">
@@ -56,15 +56,15 @@
         </div>
 
         <div class="form-group">
-          <label for="prof-age">Âge</label>
+          <label for="prof-age">Age</label>
           <input type="number" id="prof-age" name="age" min="3" max="100" placeholder="Ex : 45" required>
           <span class="help">Entre 3 et 100 ans</span>
         </div>
 
         <div class="form-group">
-          <label for="prof-matieres">Matières</label>
-          <input type="text" id="prof-matieres" name="matieres" placeholder="Ex : Mathématiques, Physique" required>
-          <span class="help">Séparées par des virgules</span>
+          <label for="prof-matieres">Matieres</label>
+          <input type="text" id="prof-matieres" name="matieres" placeholder="Ex : Mathematiques, Physique" required>
+          <span class="help">Separees par des virgules</span>
         </div>
 
         <div class="form-actions">
@@ -80,21 +80,21 @@
 
       <form class="form-grid" method="post" action="{{ url_for('ajouter_note') }}">
         <div class="form-group">
-          <label for="note-etudiant">Étudiant</label>
+          <label for="note-etudiant">Etudiant</label>
           <select id="note-etudiant" name="etudiant" required>
             {% for etu in etudiants %}
               <option value="{{ etu.nom }}" {{ "selected" if etu.nom == etudiant_connecte.nom }}>
                 {{ etu.nom }}
               </option>
             {% else %}
-              <option value="">Aucun étudiant — ajoutez-en un d'abord</option>
+              <option value="">Aucun etudiant — ajoutez-en un d'abord</option>
             {% endfor %}
           </select>
         </div>
 
         <div class="form-group">
-          <label for="note-matiere">Matière</label>
-          <input type="text" id="note-matiere" name="matiere" placeholder="Ex : Mathématiques" required>
+          <label for="note-matiere">Matiere</label>
+          <input type="text" id="note-matiere" name="matiere" placeholder="Ex : Mathematiques" required>
         </div>
 
         <div class="form-group">

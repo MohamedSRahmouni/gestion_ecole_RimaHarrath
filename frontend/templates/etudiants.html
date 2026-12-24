@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Étudiants — Gestion École{% endblock %}
+{% block title %}Etudiants — Gestion Ecole{% endblock %}
 {% block content %}
 
   <div class="page-header">
     <div>
-      <h1>👥 Liste des étudiants</h1>
-      <p>{{ etudiants|length }} étudiant(s) inscrit(s) à l'École des Ingénieurs.</p>
+      <h1>👥 Liste des etudiants</h1>
+      <p>{{ etudiants|length }} etudiant(s) inscrit(s) a l'Ecole des Ingenieurs.</p>
     </div>
-    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter un étudiant</a>
+    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter un etudiant</a>
   </div>
 
   <!-- Statistiques rapides -->
   <section class="grid grid-3">
     <div class="card stat">
       <div class="stat-icon">👥</div>
-      <span class="label">Total étudiants</span>
+      <span class="label">Total etudiants</span>
       <span class="value">{{ etudiants|length }}</span>
       <span class="hint">Tous inscrits</span>
     </div>
@@ -24,13 +24,13 @@
       <span class="value">
         {% if moyenne_classe is not none %}{{ "%.2f"|format(moyenne_classe) }} <small>/ 20</small>{% else %}—{% endif %}
       </span>
-      <span class="hint">Calculée par Ecole.moyenne_generale()</span>
+      <span class="hint">Calculee par Ecole.moyenne_generale()</span>
     </div>
     <div class="card stat">
       <div class="stat-icon amber">🎯</div>
       <span class="label">Au-dessus de 10/20</span>
       <span class="value">{{ nb_reussites }} <small>/ {{ etudiants|length }}</small></span>
-      <span class="hint">Étudiants ayant au moins une note</span>
+      <span class="hint">Etudiants ayant au moins une note</span>
     </div>
   </section>
 
@@ -38,7 +38,7 @@
   <section class="card">
     <div class="toolbar">
       <form class="search-box" method="get" action="{{ url_for('liste_etudiants') }}">
-        <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un étudiant...">
+        <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un etudiant...">
       </form>
       <a href="{{ url_for('ajouter') }}" class="btn btn-outline">➕ Nouvel inscrit</a>
     </div>
@@ -47,8 +47,8 @@
       <table>
         <thead>
           <tr>
-            <th>Étudiant</th>
-            <th>Âge</th>
+            <th>Etudiant</th>
+            <th>Age</th>
             <th>Moyenne</th>
             <th>Notes</th>
             <th>Statut</th>
@@ -90,7 +90,7 @@
             <tr>
               <td colspan="6" class="empty">
                 <span class="big">🔍</span>
-                {% if q %}Aucun étudiant ne correspond à « {{ q }} ».{% else %}Aucun étudiant inscrit.{% endif %}
+                {% if q %}Aucun etudiant ne correspond a « {{ q }} ».{% else %}Aucun etudiant inscrit.{% endif %}
               </td>
             </tr>
           {% endfor %}

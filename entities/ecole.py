@@ -3,7 +3,7 @@ from .etudiant import Etudiant
 
 
 class Ecole:
-    """Gère les personnes et les statistiques de l'école."""
+    """Gere les personnes et les statistiques de l'ecole."""
 
     def __init__(self, nom):
         self.nom = nom
@@ -24,10 +24,10 @@ class Ecole:
 
     def ajouter_personne(self, personne):
         if not isinstance(personne, Personne):
-            raise TypeError("Seules des personnes peuvent être ajoutées.")
+            raise TypeError("Seules des personnes peuvent etre ajoutees.")
 
         if self.rechercher(personne.nom):
-            raise ValueError(f"{personne.nom} existe déjà.")
+            raise ValueError(f"{personne.nom} existe deja.")
 
         self._liste_personnes.append(personne)
 
@@ -64,9 +64,9 @@ class Ecole:
 
     def __str__(self):
         if not self._liste_personnes:
-            return f"École {self.nom} : aucune personne inscrite."
+            return f"Ecole {self.nom} : aucune personne inscrite."
 
-        lignes = [f"École {self.nom} :"]
+        lignes = [f"Ecole {self.nom} :"]
 
         for personne in self._liste_personnes:
             lignes.append(f" - {personne}")

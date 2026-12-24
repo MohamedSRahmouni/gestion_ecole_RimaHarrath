@@ -4,8 +4,8 @@ from entities.professeur import Professeur
 
 
 MENU = """
-===== GESTIONNAIRE D'ÉCOLE =====
-1. Ajouter un étudiant
+===== GESTIONNAIRE D'ECOLE =====
+1. Ajouter un etudiant
 2. Ajouter un professeur
 3. Ajouter une note
 4. Supprimer une personne
@@ -25,17 +25,17 @@ def saisir_nombre(message, type_nombre):
 
 
 def trouver_etudiant(ecole):
-    nom = input("Nom de l'étudiant : ")
+    nom = input("Nom de l'etudiant : ")
     personne = ecole.rechercher(nom)
 
     if not isinstance(personne, Etudiant):
-        raise ValueError("Étudiant introuvable.")
+        raise ValueError("Etudiant introuvable.")
 
     return personne
 
 
 def main():
-    ecole = Ecole("des Ingénieurs")
+    ecole = Ecole("des Ingenieurs")
 
     while True:
         print(MENU)
@@ -44,33 +44,33 @@ def main():
         try:
             if choix == "1":
                 nom = input("Nom : ")
-                age = saisir_nombre("Âge : ", int)
+                age = saisir_nombre("Age : ", int)
 
                 etudiant = Etudiant(nom, age)
                 ecole.ajouter_personne(etudiant)
-                print("Étudiant ajouté.")
+                print("Etudiant ajoute.")
 
             elif choix == "2":
                 nom = input("Nom : ")
-                age = saisir_nombre("Âge : ", int)
-                texte = input("Matières séparées par des virgules : ")
+                age = saisir_nombre("Age : ", int)
+                texte = input("Matieres separees par des virgules : ")
 
                 professeur = Professeur(nom, age, texte.split(","))
                 ecole.ajouter_personne(professeur)
-                print("Professeur ajouté.")
+                print("Professeur ajoute.")
 
             elif choix == "3":
                 etudiant = trouver_etudiant(ecole)
-                matiere = input("Matière : ")
+                matiere = input("Matiere : ")
                 note = saisir_nombre("Note /20 : ", float)
 
                 etudiant.ajouter_note(matiere, note)
-                print("Note enregistrée.")
+                print("Note enregistree.")
 
             elif choix == "4":
                 nom = input("Nom : ")
                 ecole.supprimer_personne(nom)
-                print("Personne supprimée.")
+                print("Personne supprimee.")
 
             elif choix == "5":
                 print(ecole)
@@ -81,7 +81,7 @@ def main():
                 if moyenne is None:
                     print("Aucune note disponible.")
                 else:
-                    print(f"Moyenne générale : {moyenne:.2f}/20")
+                    print(f"Moyenne generale : {moyenne:.2f}/20")
                     print(f"Meilleur : {ecole.meilleur_etudiant()}")
 
             elif choix == "0":

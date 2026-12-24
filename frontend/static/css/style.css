@@ -1,4 +1,4 @@
-/* ===== Gestion École — Front étudiant (HTML/CSS) ===== */
+/* ===== Gestion Ecole — Front etudiant (HTML/CSS) ===== */
 
 :root {
   --bg: #f4f6fb;
@@ -43,7 +43,7 @@ a {
   text-decoration: none;
 }
 
-/* ===== Structure générale ===== */
+/* ===== Structure generale ===== */
 
 .layout {
   display: grid;
@@ -51,7 +51,7 @@ a {
   min-height: 100vh;
 }
 
-/* ===== Barre latérale ===== */
+/* ===== Barre laterale ===== */
 
 .sidebar {
   background: var(--surface);
@@ -291,7 +291,7 @@ a {
 .stat-icon.amber { background: var(--warning-soft); }
 .stat-icon.red { background: var(--danger-soft); }
 
-/* ===== Notes de l'étudiant ===== */
+/* ===== Notes de l'etudiant ===== */
 
 .note-list {
   display: flex;
@@ -535,7 +535,7 @@ tbody tr:hover {
   margin-top: 6px;
 }
 
-/* ===== Profil étudiant ===== */
+/* ===== Profil etudiant ===== */
 
 .profile-head {
   display: flex;
@@ -565,7 +565,7 @@ tbody tr:hover {
   margin-top: 14px;
 }
 
-/* ===== Activité / liste simple ===== */
+/* ===== Activite / liste simple ===== */
 
 .activity {
   display: flex;

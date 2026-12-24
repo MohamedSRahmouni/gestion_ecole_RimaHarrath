@@ -1,22 +1,22 @@
 """Pont optionnel entre l'application FastAPI et PostgreSQL.
 
-Préparation (vraies valeurs de connexion) :
-    1. exécuter le script database.sql sur votre base :
+Preparation (vraies valeurs de connexion) :
+    1. executer le script database.sql sur votre base :
          psql -U postgres -d gestion_ecole -f database.sql
-    2. définir la variable d'environnement DATABASE_URL :
+    2. definir la variable d'environnement DATABASE_URL :
          export DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
-       ou simplement copier le modèle :  cp .env.example .env
+       ou simplement copier le modele :  cp .env.example .env
        (db.py lit automatiquement le fichier .env s'il existe ; la variable
-       d'environnement réelle reste prioritaire sur le fichier)
+       d'environnement reelle reste prioritaire sur le fichier)
        Le fichier .env est relu en UTF-8, puis en Windows-1252 et Latin-1 :
-       un fichier enregistré en « ANSI » par le Bloc-notes (accent « é »
+       un fichier enregistre en « ANSI » par le Bloc-notes (accent « e »
        = octet 0xE9) reste utilisable.
 
 Sans DATABASE_URL, ces fonctions renvoient None / False et l'application
-fonctionne en mémoire (données de démonstration).
+fonctionne en memoire (donnees de demonstration).
 
-sauvegarder_ecole() réécrit le contenu de l'école dans la base à chaque
-mutation (jeu de données petit : étudiants / professeurs / notes).
+sauvegarder_ecole() reecrit le contenu de l'ecole dans la base a chaque
+mutation (jeu de donnees petit : etudiants / professeurs / notes).
 """
 
 import os
@@ -25,25 +25,25 @@ from entities.ecole import Ecole
 from entities.etudiant import Etudiant
 from entities.professeur import Professeur
 
-# URL réelle de la base (POSTGRES_USER=postgres, POSTGRES_PASSWORD=password,
-# POSTGRES_DB=gestion_ecole) — utilisée si .env et DATABASE_URL sont absents
+# URL reelle de la base (POSTGRES_USER=postgres, POSTGRES_PASSWORD=password,
+# POSTGRES_DB=gestion_ecole) — utilisee si .env et DATABASE_URL sont absents
 URL_POSTGRES = "postgresql://postgres:password@localhost:5432/gestion_ecole"
 
 
-# Encodages testés pour le fichier .env, dans l'ordre :
-#   utf-8-sig -> UTF-8, avec ou sans BOM (recommandé)
-#   cp1252    -> « ANSI » de Windows (Notepad, éditeurs anciens)
-#   latin-1   -> ne peut jamais échouer, filet de sécurité
+# Encodages testes pour le fichier .env, dans l'ordre :
+#   utf-8-sig -> UTF-8, avec ou sans BOM (recommande)
+#   cp1252    -> « ANSI » de Windows (Notepad, editeurs anciens)
+#   latin-1   -> ne peut jamais echouer, filet de securite
 ENCODAGES_ENV = ("utf-8-sig", "cp1252", "latin-1")
 
 _averti_encodage = False
 
 
 def _decoder_fichier_env(brut):
-    """Décode le contenu brut du fichier .env.
+    """Decode le contenu brut du fichier .env.
 
-    Un `.env` enregistré par un éditeur Windows en « ANSI » contient des
-    octets comme 0xE9 (« é ») qui ne sont pas de l'UTF-8 : on essaie donc
+    Un `.env` enregistre par un editeur Windows en « ANSI » contient des
+    octets comme 0xE9 (« e ») qui ne sont pas de l'UTF-8 : on essaie donc
     plusieurs encodages avant d'abandonner.
     """
     global _averti_encodage
@@ -58,7 +58,7 @@ def _decoder_fichier_env(brut):
             _averti_encodage = True
             print(
                 f"[PostgreSQL] Le fichier .env n'est pas en UTF-8 "
-                f"(décodage {encodage})."
+                f"(decodage {encodage})."
             )
         return texte
 
@@ -66,10 +66,10 @@ def _decoder_fichier_env(brut):
 
 
 def _charger_fichier_env():
-    """Charge les variables d'un fichier .env (non versionné) dans l'environnement.
+    """Charge les variables d'un fichier .env (non versionne) dans l'environnement.
 
     Le fichier est relu quelle que soit son encodage (UTF-8, Windows-1252,
-    Latin-1). Une variable déjà définie dans l'environnement reste
+    Latin-1). Une variable deja definie dans l'environnement reste
     prioritaire.
     """
     chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
@@ -102,8 +102,8 @@ def _nettoyer_url(url):
     """Rend l'URL de connexion exploitable quel que soit son encodage d'origine.
 
     Une variable d'environnement contenant des octets non UTF-8 se retrouve
-    sous forme de caractères « surrogate » : on les ré-interprète en
-    Windows-1252 pour retrouver le caractère d'origine (0xE9 -> « é »).
+    sous forme de caracteres « surrogate » : on les re-interprete en
+    Windows-1252 pour retrouver le caractere d'origine (0xE9 -> « e »).
     """
     if not isinstance(url, str):
         return url
@@ -120,26 +120,26 @@ def _nettoyer_url(url):
 def _connexion():
     _charger_fichier_env()
     url = _nettoyer_url(os.environ.get("DATABASE_URL", URL_POSTGRES))
-    import psycopg2  # import tardif : sans psycopg2 installé, inutile
+    import psycopg2  # import tardif : sans psycopg2 installe, inutile
 
     return psycopg2.connect(url)
 
 
 def _indice(erreur):
-    """Indication courte pour comprendre un échec de connexion ou de lecture."""
+    """Indication courte pour comprendre un echec de connexion ou de lecture."""
     if isinstance(erreur, UnicodeError):
         return (
-            "  -> chaîne de connexion mal encodée : "
+            "  -> chaine de connexion mal encodee : "
             "enregistrez le fichier .env en UTF-8"
         )
 
     texte = str(erreur)
 
     if "Connection refused" in texte or "could not connect" in texte.lower():
-        return "  -> PostgreSQL n'est pas démarré (ou pas sur ce port)"
+        return "  -> PostgreSQL n'est pas demarre (ou pas sur ce port)"
 
     if "password authentication" in texte.lower():
-        return "  -> vérifiez le mot de passe dans DATABASE_URL"
+        return "  -> verifiez le mot de passe dans DATABASE_URL"
 
     if "does not exist" in texte:
         return "  -> la base n'existe pas encore : createdb -U postgres gestion_ecole"
@@ -148,10 +148,10 @@ def _indice(erreur):
 
 
 def charger_ecole():
-    """Charge professeurs, étudiants et notes depuis PostgreSQL.
+    """Charge professeurs, etudiants et notes depuis PostgreSQL.
 
-    Renvoie un objet Ecole, ou None si DATABASE_URL n'est pas défini
-    ou si la connexion échoue (l'application bascule alors en mémoire).
+    Renvoie un objet Ecole, ou None si DATABASE_URL n'est pas defini
+    ou si la connexion echoue (l'application bascule alors en memoire).
     """
     try:
         conn = _connexion()
@@ -163,10 +163,10 @@ def charger_ecole():
         return None
 
     try:
-        ecole = Ecole("des Ingénieurs")
+        ecole = Ecole("des Ingenieurs")
 
         with conn.cursor() as cur:
-            # Matières par professeur
+            # Matieres par professeur
             cur.execute(
                 "SELECT professeur_id, matiere "
                 "FROM professeur_matieres ORDER BY professeur_id, matiere"
@@ -183,7 +183,7 @@ def charger_ecole():
                         Professeur(nom, age, matieres[pid])
                     )
 
-            # Notes par étudiant
+            # Notes par etudiant
             cur.execute(
                 "SELECT etudiant_id, matiere, note FROM notes "
                 "ORDER BY etudiant_id, id"
@@ -192,7 +192,7 @@ def charger_ecole():
             for eid, matiere, note in cur.fetchall():
                 notes.setdefault(eid, []).append((matiere, float(note)))
 
-            # Étudiants
+            # Etudiants
             cur.execute("SELECT id, nom, age FROM etudiants ORDER BY id")
             for eid, nom, age in cur.fetchall():
                 etudiant = Etudiant(nom, age)
@@ -211,10 +211,10 @@ def charger_ecole():
 
 
 def sauvegarder_ecole(ecole):
-    """Réécrit l'état complet de l'école dans PostgreSQL (transaction).
+    """Reecrit l'etat complet de l'ecole dans PostgreSQL (transaction).
 
-    Renvoie True si la sauvegarde a réussi, False sinon (ou si
-    DATABASE_URL n'est pas défini).
+    Renvoie True si la sauvegarde a reussi, False sinon (ou si
+    DATABASE_URL n'est pas defini).
     """
     try:
         conn = _connexion()
@@ -228,7 +228,7 @@ def sauvegarder_ecole(ecole):
     try:
         with conn:
             with conn.cursor() as cur:
-                # On repart d'une base propre (réécriture complète)
+                # On repart d'une base propre (reecriture complete)
                 cur.execute("DELETE FROM notes")
                 cur.execute("DELETE FROM professeur_matieres")
                 cur.execute("DELETE FROM professeurs")

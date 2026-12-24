@@ -2,7 +2,7 @@ from .personne import Personne
 
 
 class Etudiant(Personne):
-    """Un étudiant est une personne qui possède des notes."""
+    """Un etudiant est une personne qui possede des notes."""
 
     def __init__(self, nom, age):
         super().__init__(nom, age)
@@ -16,10 +16,10 @@ class Etudiant(Personne):
         matiere = matiere.strip().capitalize()
 
         if not matiere:
-            raise ValueError("La matière ne peut pas être vide.")
+            raise ValueError("La matiere ne peut pas etre vide.")
 
         if not 0 <= note <= 20:
-            raise ValueError("La note doit être comprise entre 0 et 20.")
+            raise ValueError("La note doit etre comprise entre 0 et 20.")
 
         self._notes[matiere] = note
 
@@ -37,4 +37,4 @@ class Etudiant(Personne):
         else:
             texte = f"moyenne {moyenne:.2f}/20"
 
-        return f"Étudiant : {super().__str__()} - {texte}"
+        return f"Etudiant : {super().__str__()} - {texte}"

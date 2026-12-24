@@ -1,0 +1,6 @@
+# Environnement Python local
+.venv/
+
+# Artefacts Python
+__pycache__/
+*.pyc

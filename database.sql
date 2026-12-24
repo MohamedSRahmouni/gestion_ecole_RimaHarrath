@@ -2,15 +2,16 @@
 --  Gestion École — script PostgreSQL
 --  École des Ingénieurs
 --
---  Exécution :
+--  Exécution (valeurs réelles) — PostgreSQL installé localement, sans Docker :
 --      createdb gestion_ecole
---      psql -d gestion_ecole -f database.sql
+--      psql -U postgres -d gestion_ecole -f database.sql
+--  (si le mot de passe est demandé : ajouter -W)
 --
 --  Ce script recrée le schéma et le jeu de données d'exemple identique
---  à l'application Flask (app.py) : mêmes étudiants, professeurs, notes.
+--  à l'application FastAPI (app.py) : mêmes étudiants, professeurs, notes.
 --
---  Ensuite, connectez l'application :
---      export DATABASE_URL=postgresql://user:pass@localhost:5432/gestion_ecole
+--  Ensuite, connectez l'application (ou copiez .env.example vers .env) :
+--      export DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
 --      .venv/bin/python app.py
 -- ===================================================================== --
 

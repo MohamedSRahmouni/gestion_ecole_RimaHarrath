@@ -108,6 +108,10 @@ DATABASE_URL=postgresql://postgres:VOTRE_MOT_DE_PASSE@localhost:5432/gestion_eco
 
 Le fichier `.env` est ignoré par Git : ne le partagez pas. L’application lit ce fichier automatiquement ; une variable d’environnement `DATABASE_URL` déjà définie a priorité. Sans `.env` ni variable, elle tente aussi l’adresse locale par défaut (`postgres:password@localhost:5432/gestion_ecole`). Si la connexion ou la lecture échoue, elle revient aux données en mémoire. Après avoir importé le script et configuré `.env`, relancez `python app.py` ; le message `[PostgreSQL] École chargée depuis la base.` confirme le chargement depuis PostgreSQL.
 
+**Erreur `[PostgreSQL] Connexion impossible : 'utf-8' codec can't decode byte 0xe9 ...`** : le fichier `.env` n’est pas enregistré en UTF-8. C’est ce qui se passe quand on l’édite avec le Bloc-notes et qu’on choisit « ANSI » : l’accent « é » y est alors l’octet `0xE9`, qui n’existe pas en UTF-8. `db.py` relit aujourd’hui le fichier en UTF-8, puis en Windows-1252 et Latin-1, donc la connexion fonctionne quand même ; pour faire disparaître le message, enregistrez le fichier en UTF-8 (VS Code : barre de statut → encodage → **Save with Encoding** → **UTF-8**). Vérifiez aussi que le mot de passe inscrit dans `DATABASE_URL` est le bon — les accents y sont autorisés.
+
+Les autres messages `[PostgreSQL] ...` sont suivis d’une indication : `PostgreSQL n’est pas démarré` (démarrez le service), `vérifiez le mot de passe` (voir `DATABASE_URL`) ou `la base n’existe pas encore` (relancez `createdb`). Tant que PostgreSQL n’est pas prêt, l’application fonctionne avec les données de démonstration en mémoire.
+
 ## 6. Facultatif : lancer la version terminal
 
 Un menu interactif distinct est également disponible. Il fonctionne sans PostgreSQL et démarre avec une école vide ; ses données ne sont ni partagées avec le site ni conservées après fermeture.

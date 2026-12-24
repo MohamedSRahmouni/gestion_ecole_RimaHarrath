@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Mes notes — Gestion École{% endblock %}
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>📚 Mes notes</h1>
+      <p>Toutes les notes de {{ etudiant.nom if etudiant else "l'étudiant" }}, matière par matière.</p>
+    </div>
+    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter une note</a>
+  </div>
+
+  <!-- Résumé -->
+  <section class="grid grid-4">
+    <div class="card stat">
+      <div class="stat-icon">📊</div>
+      <span class="label">Moyenne</span>
+      <span class="value">
+        {% if moyenne is not none %}{{ "%.2f"|format(moyenne) }} <small>/ 20</small>{% else %}—{% endif %}
+      </span>
+      <span class="hint">Sur {{ nb_notes }} matière(s)</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon green">⬆️</div>
+      <span class="label">Plus haute</span>
+      <span class="value">{% if note_max is not none %}{{ "%.2f"|format(note_max) }}{% else %}—{% endif %}</span>
+      <span class="hint">{{ matiere_max if matiere_max else "Aucune note" }}</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon amber">⬇️</div>
+      <span class="label">Plus basse</span>
+      <span class="value">{% if note_min is not none %}{{ "%.2f"|format(note_min) }}{% else %}—{% endif %}</span>
+      <span class="hint">{{ matiere_min if matiere_min else "Aucune note" }}</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">🎯</div>
+      <span class="label">Objectif</span>
+      <span class="value">15,00</span>
+      <span class="hint">
+        {% if moyenne is not none and moyenne < 15 %}
+          <span class="hint negative">Encore {{ "%.2f"|format(15 - moyenne) }} à gagner</span>
+        {% elif moyenne is not none %}
+          <span class="hint positive">Objectif atteint 🎉</span>
+        {% else %}À partir de zéro{% endif %}
+      </span>
+    </div>
+  </section>
+
+  <!-- Détail des notes -->
+  <section class="card">
+    <h2>Détail par matière</h2>
+    <p class="subtitle">Chaque note est sur 20 — données de <code>Etudiant.notes</code></p>
+
+    {% if notes %}
+      <div class="note-list">
+        {% for matiere, note in notes.items() %}
+          <div class="note-row">
+            <div class="note-top">
+              <span class="matiere">
+                {{ matiere }}
+                <span class="badge {{ note|badge_niveau }}">{{ note|appreciation }}</span>
+              </span>
+              <span class="valeur">{{ "%.2f"|format(note) }} / 20</span>
+            </div>
+            <div class="bar {{ note|niveau }}">
+              <span style="width: {{ (note / 20 * 100)|round|int }}%"></span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty"><span class="big">🗂️</span>Aucune note enregistrée pour le moment.</div>
+    {% endif %}
+  </section>
+
+  <!-- Historique -->
+  <section class="card">
+    <h2>Relevé de notes</h2>
+    <p class="subtitle">Toutes les notes de l'étudiant</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Matière</th>
+            <th>Note</th>
+            <th>Appréciation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for matiere, note in notes.items() %}
+            <tr>
+              <td><strong>{{ matiere }}</strong></td>
+              <td>{{ "%.2f"|format(note) }} / 20</td>
+              <td><span class="badge {{ note|badge_niveau }}">{{ note|appreciation }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="empty">Aucune note à afficher.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+{% endblock %}

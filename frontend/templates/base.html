@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Gestion École{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ===== Barre latérale ===== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">🎓</span>
+        <span>Gestion École
+          <small>École des Ingénieurs</small>
+        </span>
+      </div>
+
+      <nav class="nav">
+        <span class="nav-title">Menu</span>
+        <a href="{{ url_for('index') }}" class="{{ 'active' if active_page == 'index' else '' }}">
+          <span class="icon">🏠</span> Tableau de bord
+        </a>
+        <a href="{{ url_for('mes_notes') }}" class="{{ 'active' if active_page == 'mes-notes' else '' }}">
+          <span class="icon">📚</span> Mes notes
+        </a>
+        <a href="{{ url_for('liste_etudiants') }}" class="{{ 'active' if active_page == 'etudiants' else '' }}">
+          <span class="icon">👥</span> Étudiants
+        </a>
+        <a href="{{ url_for('liste_professeurs') }}" class="{{ 'active' if active_page == 'professeurs' else '' }}">
+          <span class="icon">👨‍🏫</span> Professeurs
+        </a>
+        <a href="{{ url_for('ajouter') }}" class="{{ 'active' if active_page == 'ajouter' else '' }}">
+          <span class="icon">➕</span> Ajouter
+        </a>
+      </nav>
+
+      <div class="user-card">
+        <span class="avatar">{{ etudiant_connecte.nom|initiales if etudiant_connecte else "?" }}</span>
+        <div>
+          <div class="name">{{ etudiant_connecte.nom if etudiant_connecte else "Étudiant" }}</div>
+          <div class="role">Étudiant</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Contenu principal ===== -->
+    <main class="main">
+
+      {% if succes or erreur %}
+        <div class="flash-list">
+          {% if succes %}<div class="flash flash-succes">{{ succes }}</div>{% endif %}
+          {% if erreur %}<div class="flash flash-erreur">{{ erreur }}</div>{% endif %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="footer">
+        Gestion École — Flask + HTML/CSS branchés sur Python (entities/) · École des Ingénieurs
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

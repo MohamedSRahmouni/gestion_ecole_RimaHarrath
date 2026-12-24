@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Étudiants — Gestion École{% endblock %}
+{% block content %}
+
+  <div class="page-header">
+    <div>
+      <h1>👥 Liste des étudiants</h1>
+      <p>{{ etudiants|length }} étudiant(s) inscrit(s) à l'École des Ingénieurs.</p>
+    </div>
+    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">➕ Ajouter un étudiant</a>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <section class="grid grid-3">
+    <div class="card stat">
+      <div class="stat-icon">👥</div>
+      <span class="label">Total étudiants</span>
+      <span class="value">{{ etudiants|length }}</span>
+      <span class="hint">Tous inscrits</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon green">📊</div>
+      <span class="label">Moyenne de la classe</span>
+      <span class="value">
+        {% if moyenne_classe is not none %}{{ "%.2f"|format(moyenne_classe) }} <small>/ 20</small>{% else %}—{% endif %}
+      </span>
+      <span class="hint">Calculée par Ecole.moyenne_generale()</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon amber">🎯</div>
+      <span class="label">Au-dessus de 10/20</span>
+      <span class="value">{{ nb_reussites }} <small>/ {{ etudiants|length }}</small></span>
+      <span class="hint">Étudiants ayant au moins une note</span>
+    </div>
+  </section>
+
+  <!-- Tableau -->
+  <section class="card">
+    <div class="toolbar">
+      <form class="search-box" method="get" action="{{ url_for('liste_etudiants') }}">
+        <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un étudiant...">
+      </form>
+      <a href="{{ url_for('ajouter') }}" class="btn btn-outline">➕ Nouvel inscrit</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Âge</th>
+            <th>Moyenne</th>
+            <th>Notes</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for etu in etudiants %}
+            <tr>
+              <td>
+                <div class="cell-user">
+                  <span class="avatar">{{ etu.nom|initiales }}</span>
+                  {{ etu.nom }}
+                </div>
+              </td>
+              <td>{{ etu.age }} ans</td>
+              <td>
+                {% if etu.moyenne() is not none %}
+                  <strong>{{ "%.2f"|format(etu.moyenne()) }} / 20</strong>
+                {% else %}—{% endif %}
+              </td>
+              <td>{{ etu.notes|length }}</td>
+              <td>
+                {% if etu.moyenne() is not none %}
+                  <span class="badge {{ etu.moyenne()|badge_niveau }}">{{ etu.moyenne()|appreciation }}</span>
+                {% else %}
+                  <span class="badge gray">Aucune note</span>
+                {% endif %}
+              </td>
+              <td>
+                <form method="post" action="{{ url_for('supprimer') }}" style="display: inline;"
+                      onsubmit="return confirm('Supprimer {{ etu.nom }} ?');">
+                  <input type="hidden" name="nom" value="{{ etu.nom }}">
+                  <button type="submit" class="btn btn-small btn-danger">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="empty">
+                <span class="big">🔍</span>
+                {% if q %}Aucun étudiant ne correspond à « {{ q }} ».{% else %}Aucun étudiant inscrit.{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+{% endblock %}

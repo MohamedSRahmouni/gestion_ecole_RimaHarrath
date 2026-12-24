@@ -5,7 +5,8 @@ même branchement sur le code Python existant (entities/).
 
 Optionnel — persistance PostgreSQL :
     1. exécuter  database.sql  sur votre base (psql -f database.sql)
-    2. définir  DATABASE_URL=postgresql://user:pass@host:5432/votre_base
+    2. définir  DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
+       (ou copier .env.example vers .env : les valeurs réelles y sont déjà)
     Sans DATABASE_URL, l'app tourne en mémoire (données de démonstration).
 
 Lancement :

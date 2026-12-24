@@ -1,10 +1,13 @@
-"""Pont optionnel entre l'application Flask et PostgreSQL.
+"""Pont optionnel entre l'application FastAPI et PostgreSQL.
 
-Préparation :
+Préparation (vraies valeurs de connexion) :
     1. exécuter le script database.sql sur votre base :
-         psql -d gestion_ecole -f database.sql
+         psql -U postgres -d gestion_ecole -f database.sql
     2. définir la variable d'environnement DATABASE_URL :
-         export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/gestion_ecole
+         export DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
+       ou simplement copier le modèle :  cp .env.example .env
+       (db.py lit automatiquement le fichier .env s'il existe ; la variable
+       d'environnement réelle reste prioritaire sur le fichier)
 
 Sans DATABASE_URL, ces fonctions renvoient None / False et l'application
 fonctionne en mémoire (données de démonstration).
@@ -19,12 +22,37 @@ from entities.ecole import Ecole
 from entities.etudiant import Etudiant
 from entities.professeur import Professeur
 
+# URL réelle de la base (POSTGRES_USER=postgres, POSTGRES_PASSWORD=password,
+# POSTGRES_DB=gestion_ecole) — utilisée si .env et DATABASE_URL sont absents
+URL_POSTGRES = "postgresql://postgres:password@localhost:5432/gestion_ecole"
+
+
+def _charger_fichier_env():
+    """Charge les variables d'un fichier .env (non versionné) dans l'environnement.
+
+    Une variable déjà définie dans l'environnement reste prioritaire.
+    """
+    chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+
+    if not os.path.isfile(chemin):
+        return
+
+    with open(chemin, encoding="utf-8") as fichier:
+        for ligne in fichier:
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith("#") or "=" not in ligne:
+                continue
+            cle, _, valeur = ligne.partition("=")
+            os.environ.setdefault(
+                cle.strip(),
+                valeur.strip().strip('"').strip("'"),
+            )
+
 
 def _connexion():
-    url = os.environ.get("DATABASE_URL")
-    if not url:
-        return None
-    import psycopg2  # import tardif : sans DATABASE_URL, inutile
+    _charger_fichier_env()
+    url = os.environ.get("DATABASE_URL", URL_POSTGRES)
+    import psycopg2  # import tardif : sans psycopg2 installé, inutile
 
     return psycopg2.connect(url)
 

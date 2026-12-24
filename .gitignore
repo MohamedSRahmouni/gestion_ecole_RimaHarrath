@@ -1,6 +1,9 @@
 # Environnement Python local
 .venv/
 
+# Configuration locale (valeurs réelles — voir .env.example)
+.env
+
 # Artefacts Python
 __pycache__/
 *.pyc

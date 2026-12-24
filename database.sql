@@ -1,21 +1,21 @@
 -- ===================================================================== --
---  Gestion École — script PostgreSQL
---  École des Ingénieurs
+--  Gestion Ecole — script PostgreSQL
+--  Ecole des Ingenieurs
 --
---  Exécution (valeurs réelles) — PostgreSQL installé localement, sans Docker :
+--  Execution (valeurs reelles) — PostgreSQL installe localement, sans Docker :
 --      createdb gestion_ecole
 --      psql -U postgres -d gestion_ecole -f database.sql
---  (si le mot de passe est demandé : ajouter -W)
+--  (si le mot de passe est demande : ajouter -W)
 --
---  Ce script recrée le schéma et le jeu de données d'exemple identique
---  à l'application FastAPI (app.py) : mêmes étudiants, professeurs, notes.
+--  Ce script recree le schema et le jeu de donnees d'exemple identique
+--  a l'application FastAPI (app.py) : memes etudiants, professeurs, notes.
 --
 --  Ensuite, connectez l'application (ou copiez .env.example vers .env) :
 --      export DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
 --      .venv/bin/python app.py
 -- ===================================================================== --
 
--- Nettoyage (script ré-exécutable)
+-- Nettoyage (script re-executable)
 DROP TABLE IF EXISTS notes CASCADE;
 DROP TABLE IF EXISTS professeur_matieres CASCADE;
 DROP TABLE IF EXISTS etudiants CASCADE;
@@ -26,7 +26,7 @@ DROP VIEW IF EXISTS v_moyennes;
 -- 1. TABLES
 -- --------------------------------------------------------------------- --
 
--- Les étudiants (classe Etudiant de entities/etudiant.py)
+-- Les etudiants (classe Etudiant de entities/etudiant.py)
 CREATE TABLE etudiants (
     id   SERIAL PRIMARY KEY,
     nom  VARCHAR(100) NOT NULL UNIQUE,
@@ -40,7 +40,7 @@ CREATE TABLE professeurs (
     age  INTEGER NOT NULL CHECK (age BETWEEN 3 AND 100)
 );
 
--- Les matières enseignées (Professeur.matieres — au moins une matière)
+-- Les matieres enseignees (Professeur.matieres — au moins une matiere)
 CREATE TABLE professeur_matieres (
     professeur_id INTEGER NOT NULL
         REFERENCES professeurs (id) ON DELETE CASCADE,
@@ -49,8 +49,8 @@ CREATE TABLE professeur_matieres (
     CHECK (LENGTH(TRIM(matiere)) > 0)
 );
 
--- Les notes (Etudiant.ajouter_note — une note par matière et par étudiant,
--- comme le dictionnaire Etudiant._notes qui écrase la valeur existante)
+-- Les notes (Etudiant.ajouter_note — une note par matiere et par etudiant,
+-- comme le dictionnaire Etudiant._notes qui ecrase la valeur existante)
 CREATE TABLE notes (
     id            SERIAL PRIMARY KEY,
     etudiant_id   INTEGER NOT NULL
@@ -65,7 +65,7 @@ CREATE TABLE notes (
 CREATE INDEX idx_notes_etudiant ON notes (etudiant_id);
 
 -- --------------------------------------------------------------------- --
--- 2. VUE : moyenne par étudiant (équivalent de Etudiant.moyenne())
+-- 2. VUE : moyenne par etudiant (equivalent de Etudiant.moyenne())
 -- --------------------------------------------------------------------- --
 
 CREATE OR REPLACE VIEW v_moyennes AS
@@ -81,7 +81,7 @@ GROUP BY e.id, e.nom, e.age
 ORDER BY moyenne DESC NULLS LAST;
 
 -- --------------------------------------------------------------------- --
--- 3. DONNÉES D'EXEMPLE (identiques à la démo de app.py)
+-- 3. DONNEES D'EXEMPLE (identiques a la demo de app.py)
 -- --------------------------------------------------------------------- --
 
 INSERT INTO etudiants (nom, age) VALUES
@@ -103,10 +103,10 @@ INSERT INTO professeur_matieres (professeur_id, matiere)
 SELECT p.id, m.matiere
 FROM professeurs p
 JOIN (VALUES
-    ('Fatma Ben Salah', 'Mathématiques'),
+    ('Fatma Ben Salah', 'Mathematiques'),
     ('Fatma Ben Salah', 'Physique'),
     ('Karim Ayari',     'Algorithmique'),
-    ('Karim Ayari',     'Base de données'),
+    ('Karim Ayari',     'Base de donnees'),
     ('Salma Laroui',    'Anglais'),
     ('Mehdi Jlassi',    'Philosophie'),
     ('Mehdi Jlassi',    'Histoire')
@@ -116,46 +116,46 @@ INSERT INTO notes (etudiant_id, matiere, note)
 SELECT e.id, n.matiere, n.note
 FROM etudiants e
 JOIN (VALUES
-    ('Sarah Ben Ahmed', 'Mathématiques',   18.00),
+    ('Sarah Ben Ahmed', 'Mathematiques',   18.00),
     ('Sarah Ben Ahmed', 'Algorithmique',   17.00),
     ('Sarah Ben Ahmed', 'Physique',        16.00),
     ('Sarah Ben Ahmed', 'Anglais',         16.00),
     ('Sarah Ben Ahmed', 'Philosophie',     15.00),
-    ('Sarah Ben Ahmed', 'Base de données', 15.00),
+    ('Sarah Ben Ahmed', 'Base de donnees', 15.00),
 
-    ('Yassine Laabidi', 'Mathématiques',   16.00),
+    ('Yassine Laabidi', 'Mathematiques',   16.00),
     ('Yassine Laabidi', 'Algorithmique',   16.00),
     ('Yassine Laabidi', 'Physique',        15.00),
     ('Yassine Laabidi', 'Anglais',         15.00),
     ('Yassine Laabidi', 'Philosophie',     15.00),
 
-    ('Rima Harrath',   'Mathématiques',   17.00),
+    ('Rima Harrath',   'Mathematiques',   17.00),
     ('Rima Harrath',   'Algorithmique',   15.00),
     ('Rima Harrath',   'Physique',        14.00),
     ('Rima Harrath',   'Philosophie',     13.00),
     ('Rima Harrath',   'Anglais',         13.50),
 
-    ('Ines Kammoun',    'Mathématiques',   14.00),
+    ('Ines Kammoun',    'Mathematiques',   14.00),
     ('Ines Kammoun',    'Algorithmique',   13.00),
     ('Ines Kammoun',    'Physique',        13.00),
     ('Ines Kammoun',    'Anglais',         12.50),
 
-    ('Hichem Trabelsi', 'Mathématiques',   12.00),
+    ('Hichem Trabelsi', 'Mathematiques',   12.00),
     ('Hichem Trabelsi', 'Algorithmique',   11.00),
     ('Hichem Trabelsi', 'Physique',        12.00),
     ('Hichem Trabelsi', 'Anglais',         12.00),
 
-    ('Rania Bouzid',    'Mathématiques',   10.00),
+    ('Rania Bouzid',    'Mathematiques',   10.00),
     ('Rania Bouzid',    'Physique',         9.00)
 
-    -- Omar Khelifi : aucun étudiant noté (aucune ligne)
+    -- Omar Khelifi : aucun etudiant note (aucune ligne)
 ) AS n (nom, matiere, note) ON n.nom = e.nom;
 
 -- --------------------------------------------------------------------- --
--- 4. VÉRIFICATION
+-- 4. VERIFICATION
 -- --------------------------------------------------------------------- --
 
--- Classement des étudiants par moyenne
+-- Classement des etudiants par moyenne
 SELECT
     ROW_NUMBER() OVER (ORDER BY moyenne DESC NULLS LAST) AS rang,
     nom,

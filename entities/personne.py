@@ -1,9 +1,9 @@
 class Personne:
-    """Classe de base pour les personnes de l'école."""
+    """Classe de base pour les personnes de l'ecole."""
 
     def __init__(self, nom, age):
         if not isinstance(nom, str) or not nom.strip():
-            raise ValueError("Le nom ne peut pas être vide.")
+            raise ValueError("Le nom ne peut pas etre vide.")
 
         self._nom = nom.strip()
         self.age = age
@@ -19,7 +19,7 @@ class Personne:
     @age.setter
     def age(self, valeur):
         if not isinstance(valeur, int) or not 3 <= valeur <= 100:
-            raise ValueError("L'âge doit être un entier entre 3 et 100.")
+            raise ValueError("L'age doit etre un entier entre 3 et 100.")
 
         self._age = valeur
 

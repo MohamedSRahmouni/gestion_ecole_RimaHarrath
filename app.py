@@ -1,13 +1,13 @@
-"""Application web « Gestion École » — FastAPI.
+"""Application web « Gestion Ecole » — FastAPI.
 
-Remplace l'ancienne version Flask : mêmes routes, mêmes templates Jinja,
-même branchement sur le code Python existant (entities/).
+Remplace l'ancienne version Flask : memes routes, memes templates Jinja,
+meme branchement sur le code Python existant (entities/).
 
 Optionnel — persistance PostgreSQL :
-    1. exécuter  database.sql  sur votre base (psql -f database.sql)
-    2. définir  DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
-       (ou copier .env.example vers .env : les valeurs réelles y sont déjà)
-    Sans DATABASE_URL, l'app tourne en mémoire (données de démonstration).
+    1. executer  database.sql  sur votre base (psql -f database.sql)
+    2. definir  DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
+       (ou copier .env.example vers .env : les valeurs reelles y sont deja)
+    Sans DATABASE_URL, l'app tourne en memoire (donnees de demonstration).
 
 Lancement :
     .venv/bin/python app.py    puis ouvrir http://localhost:8000
@@ -25,13 +25,13 @@ from entities.ecole import Ecole
 from entities.etudiant import Etudiant
 from entities.professeur import Professeur
 
-app = FastAPI(title="Gestion École", docs_url="/docs", openapi_url="/openapi.json")
+app = FastAPI(title="Gestion Ecole", docs_url="/docs", openapi_url="/openapi.json")
 
 # Templates Jinja + fichiers statiques (CSS)
 templates = Jinja2Templates(directory="frontend/templates")
 app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
-# Nom de l'étudiant « connecté » sur le front (structure côté étudiant)
+# Nom de l'etudiant « connecte » sur le front (structure cote etudiant)
 ETUDIANT_CONNECTE = "Rima Harrath"
 
 
@@ -63,16 +63,16 @@ templates.env.globals["url_for"] = url_for
 
 
 # --------------------------------------------------------------------- #
-#  Initialisation : PostgreSQL si DATABASE_URL est défini, sinon démo
+#  Initialisation : PostgreSQL si DATABASE_URL est defini, sinon demo
 # --------------------------------------------------------------------- #
 
 def creer_ecole_demo():
-    """Reconstitue l'école avec les mêmes données que database.sql."""
-    ecole = Ecole("des Ingénieurs")
+    """Reconstitue l'ecole avec les memes donnees que database.sql."""
+    ecole = Ecole("des Ingenieurs")
 
     professeurs = [
-        ("Fatma Ben Salah", 45, ["Mathématiques", "Physique"]),
-        ("Karim Ayari", 34, ["Algorithmique", "Base de données"]),
+        ("Fatma Ben Salah", 45, ["Mathematiques", "Physique"]),
+        ("Karim Ayari", 34, ["Algorithmique", "Base de donnees"]),
         ("Salma Laroui", 29, ["Anglais"]),
         ("Mehdi Jlassi", 41, ["Philosophie", "Histoire"]),
     ]
@@ -81,26 +81,26 @@ def creer_ecole_demo():
 
     etudiants = {
         "Sarah Ben Ahmed": (22, {
-            "Mathématiques": 18, "Algorithmique": 17, "Physique": 16,
-            "Anglais": 16, "Philosophie": 15, "Base de données": 15,
+            "Mathematiques": 18, "Algorithmique": 17, "Physique": 16,
+            "Anglais": 16, "Philosophie": 15, "Base de donnees": 15,
         }),
         "Yassine Laabidi": (20, {
-            "Mathématiques": 16, "Algorithmique": 16, "Physique": 15,
+            "Mathematiques": 16, "Algorithmique": 16, "Physique": 15,
             "Anglais": 15, "Philosophie": 15,
         }),
         "Rima Harrath": (21, {
-            "Mathématiques": 17, "Algorithmique": 15, "Physique": 14,
+            "Mathematiques": 17, "Algorithmique": 15, "Physique": 14,
             "Philosophie": 13, "Anglais": 13.5,
         }),
         "Ines Kammoun": (23, {
-            "Mathématiques": 14, "Algorithmique": 13, "Physique": 13,
+            "Mathematiques": 14, "Algorithmique": 13, "Physique": 13,
             "Anglais": 12.5,
         }),
         "Hichem Trabelsi": (19, {
-            "Mathématiques": 12, "Algorithmique": 11, "Physique": 12,
+            "Mathematiques": 12, "Algorithmique": 11, "Physique": 12,
             "Anglais": 12,
         }),
-        "Rania Bouzid": (22, {"Mathématiques": 10, "Physique": 9}),
+        "Rania Bouzid": (22, {"Mathematiques": 10, "Physique": 9}),
         "Omar Khelifi": (20, {}),
     }
 
@@ -116,7 +116,7 @@ def creer_ecole_demo():
 def initialiser_ecole():
     ecole = db.charger_ecole()
     if ecole is not None:
-        print("[PostgreSQL] École chargée depuis la base.")
+        print("[PostgreSQL] Ecole chargee depuis la base.")
         return ecole
     return creer_ecole_demo()
 
@@ -125,19 +125,19 @@ ecole = initialiser_ecole()
 
 
 def persister():
-    """Sauvegarde dans PostgreSQL si DATABASE_URL est défini (sinon no-op)."""
+    """Sauvegarde dans PostgreSQL si DATABASE_URL est defini (sinon no-op)."""
     db.sauvegarder_ecole(ecole)
 
 
 # --------------------------------------------------------------------- #
-#  Filtres Jinja (appréciations, couleurs, initiales)
+#  Filtres Jinja (appreciations, couleurs, initiales)
 # --------------------------------------------------------------------- #
 
 def appreciation(note):
     if note >= 16:
         return "Excellent"
     if note >= 14:
-        return "Très bien"
+        return "Tres bien"
     if note >= 12:
         return "Bien"
     if note >= 10:
@@ -203,7 +203,7 @@ def page(request: Request, nom_template: str, **contexte):
 
 
 def rediriger(vers: str, succes: str | None = None, erreur: str | None = None):
-    """Redirection 303 avec message passé dans l'URL (remplace le flash Flask)."""
+    """Redirection 303 avec message passe dans l'URL (remplace le flash Flask)."""
     params = {
         cle: valeur
         for cle, valeur in (("succes", succes), ("erreur", erreur))
@@ -337,7 +337,7 @@ async def ajouter_etudiant(request: Request):
         persister()
         return rediriger(
             "/ajouter",
-            succes=f"Étudiant « {nom} » ajouté avec succès.",
+            succes=f"Etudiant « {nom} » ajoute avec succes.",
         )
     except (ValueError, TypeError, KeyError) as erreur:
         return rediriger("/ajouter", erreur=f"Erreur : {erreur}")
@@ -354,7 +354,7 @@ async def ajouter_professeur(request: Request):
         persister()
         return rediriger(
             "/ajouter",
-            succes=f"Professeur « {nom} » ajouté avec succès.",
+            succes=f"Professeur « {nom} » ajoute avec succes.",
         )
     except (ValueError, TypeError, KeyError) as erreur:
         return rediriger("/ajouter", erreur=f"Erreur : {erreur}")
@@ -370,7 +370,7 @@ async def ajouter_note(request: Request):
 
         etudiant = ecole.rechercher(nom_etudiant)
         if not isinstance(etudiant, Etudiant):
-            raise ValueError("Étudiant introuvable.")
+            raise ValueError("Etudiant introuvable.")
 
         etudiant.ajouter_note(matiere, note)         # entities/etudiant.py
         persister()
@@ -378,7 +378,7 @@ async def ajouter_note(request: Request):
             "/ajouter",
             succes=(
                 f"Note de {note:g}/20 en {matiere} "
-                f"enregistrée pour {nom_etudiant}."
+                f"enregistree pour {nom_etudiant}."
             ),
         )
     except (ValueError, TypeError, KeyError) as erreur:
@@ -392,7 +392,7 @@ async def supprimer(request: Request):
         nom = str(form["nom"]).strip()
         ecole.supprimer_personne(nom)                # entities/ecole.py
         persister()
-        return rediriger("/etudiants", succes=f"Personne « {nom} » supprimée.")
+        return rediriger("/etudiants", succes=f"Personne « {nom} » supprimee.")
     except (ValueError, TypeError, KeyError) as erreur:
         return rediriger("/etudiants", erreur=f"Erreur : {erreur}")
 

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Gestion École{% endblock %}</title>
+  <title>{% block title %}Gestion Ecole{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <div class="layout">
 
-    <!-- ===== Barre latérale ===== -->
+    <!-- ===== Barre laterale ===== -->
     <aside class="sidebar">
       <div class="brand">
         <span class="logo">🎓</span>
-        <span>Gestion École
-          <small>École des Ingénieurs</small>
+        <span>Gestion Ecole
+          <small>Ecole des Ingenieurs</small>
         </span>
       </div>
 
@@ -27,7 +27,7 @@
           <span class="icon">📚</span> Mes notes
         </a>
         <a href="{{ url_for('liste_etudiants') }}" class="{{ 'active' if active_page == 'etudiants' else '' }}">
-          <span class="icon">👥</span> Étudiants
+          <span class="icon">👥</span> Etudiants
         </a>
         <a href="{{ url_for('liste_professeurs') }}" class="{{ 'active' if active_page == 'professeurs' else '' }}">
           <span class="icon">👨‍🏫</span> Professeurs
@@ -40,8 +40,8 @@
       <div class="user-card">
         <span class="avatar">{{ etudiant_connecte.nom|initiales if etudiant_connecte else "?" }}</span>
         <div>
-          <div class="name">{{ etudiant_connecte.nom if etudiant_connecte else "Étudiant" }}</div>
-          <div class="role">Étudiant</div>
+          <div class="name">{{ etudiant_connecte.nom if etudiant_connecte else "Etudiant" }}</div>
+          <div class="role">Etudiant</div>
         </div>
       </div>
     </aside>
@@ -59,7 +59,7 @@
       {% block content %}{% endblock %}
 
       <footer class="footer">
-        Gestion École — Flask + HTML/CSS branchés sur Python (entities/) · École des Ingénieurs
+        Gestion Ecole — Flask + HTML/CSS branches sur Python (entities/) · Ecole des Ingenieurs
       </footer>
 
     </main>

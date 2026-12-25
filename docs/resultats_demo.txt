@@ -1,0 +1,49 @@
+
+==============================================================
+1. CLASSE ET OBJET
+==============================================================
+Objet cree      : Rima Harrath (21 ans)
+Type de l'objet : Personne
+Etat (__dict__) : {'_nom': 'Rima Harrath', '_age': 21}
+
+==============================================================
+2. HERITAGE ET ENCAPSULATION
+==============================================================
+Heritage        : Etudiant -> Personne : True
+Heritage        : Professeur -> Personne : True
+Attribut protege: rima._notes = {'Mathematiques': 17, 'Algorithmique': 15, 'Physique': 14}
+Acces controle  : rima.notes = {'Mathematiques': 17, 'Algorithmique': 15, 'Physique': 14} (copie en lecture seule)
+Apres copie['Physique'] = 0, la vraie moyenne reste 15.33/20
+
+==============================================================
+3. POLYMORPHISME
+==============================================================
+ - Etudiant : Sarah Ben Ahmed (22 ans) - moyenne 17.50/20
+ - Etudiant : Rima Harrath (21 ans) - moyenne 15.33/20
+ - Professeur : Fatma Ben Salah (45 ans) - enseigne Mathematiques, Physique
+
+d'affichage commun, resultats differents :
+ - str(sarah)    -> Etudiant : Sarah Ben Ahmed (22 ans) - moyenne 17.50/20
+ - str(fatma)    -> Professeur : Fatma Ben Salah (45 ans) - enseigne Mathematiques, Physique
+
+==============================================================
+4. CONTROLE D'ERREUR
+==============================================================
+ - Nom vide                 -> ValueError : Le nom ne peut pas etre vide.
+ - Age hors bornes          -> ValueError : L'age doit etre un entier entre 3 et 100.
+ - Note > 20                -> ValueError : La note doit etre comprise entre 0 et 20.
+ - Matiere vide             -> ValueError : La matiere ne peut pas etre vide.
+ - Professeur sans matiere  -> ValueError : Un professeur doit avoir au moins une matiere.
+
+==============================================================
+5. L'ECOLE (COMPOSITION ET STATISTIQUES)
+==============================================================
+Ecole des Ingenieurs :
+ - Etudiant : Sarah Ben Ahmed (22 ans) - moyenne 17.50/20
+ - Etudiant : Rima Harrath (21 ans) - moyenne 15.33/20
+ - Professeur : Fatma Ben Salah (45 ans) - enseigne Mathematiques, Physique
+
+Moyenne generale : 16.42/20
+Meilleur etudiant: Etudiant : Sarah Ben Ahmed (22 ans) - moyenne 17.50/20
+Doublon refuse    : Rima Harrath existe deja.
+

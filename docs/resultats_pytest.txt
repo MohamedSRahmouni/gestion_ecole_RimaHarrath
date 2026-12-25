@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/gestion_ecole_RimaHarrath/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/gestion_ecole_RimaHarrath
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+tests/test_app.py::test_tableau_de_bord PASSED                           [  2%]
+tests/test_app.py::test_page_mes_notes PASSED                            [  5%]
+tests/test_app.py::test_liste_etudiants_et_filtre PASSED                 [  8%]
+tests/test_app.py::test_liste_professeurs_et_fichier_css PASSED          [ 11%]
+tests/test_app.py::test_page_ajouter PASSED                              [ 13%]
+tests/test_app.py::test_ajout_etudiant_valide PASSED                     [ 16%]
+tests/test_app.py::test_ajout_etudiant_doublon_affiche_une_erreur PASSED [ 19%]
+tests/test_app.py::test_age_invalide_affiche_une_erreur PASSED           [ 22%]
+tests/test_app.py::test_note_hors_bornes_affiche_une_erreur PASSED       [ 25%]
+tests/test_app.py::test_note_valide_est_enregistree PASSED               [ 27%]
+tests/test_app.py::test_suppression_inconnue_affiche_une_erreur PASSED   [ 30%]
+tests/test_app.py::test_etudiant_introuvable_pour_une_note PASSED        [ 33%]
+tests/test_entities.py::test_creation_objet_personne PASSED              [ 36%]
+tests/test_entities.py::test_attributs_proteges_non_modifiables_directement PASSED [ 38%]
+tests/test_entities.py::test_property_age_avec_setter_valide PASSED      [ 41%]
+tests/test_entities.py::test_property_age_refuse_valeur_invalide PASSED  [ 44%]
+tests/test_entities.py::test_listes_exposees_en_lecture_seule PASSED     [ 47%]
+tests/test_entities.py::test_etudiant_et_professeur_heritent_de_personne PASSED [ 50%]
+tests/test_entities.py::test_constructeur_du_parent_est_appele PASSED    [ 52%]
+tests/test_entities.py::test_professeur_filtre_et_deduplique_ses_matieres PASSED [ 55%]
+tests/test_entities.py::test_str_est_redefini_dans_chaque_classe PASSED  [ 58%]
+tests/test_entities.py::test_polymorphisme_sur_une_collection_heterogene PASSED [ 61%]
+tests/test_entities.py::test_moyenne_et_meilleur_etudiant PASSED         [ 63%]
+tests/test_entities.py::test_personne_leve_value_error[-21-Le nom ne peut pas etre vide.] PASSED [ 66%]
+tests/test_entities.py::test_personne_leve_value_error[   -21-Le nom ne peut pas etre vide.] PASSED [ 69%]
+tests/test_entities.py::test_personne_leve_value_error[Rima Harrath-2-L'age doit etre un entier entre 3 et 100.] PASSED [ 72%]
+tests/test_entities.py::test_personne_leve_value_error[Rima Harrath-101-L'age doit etre un entier entre 3 et 100.] PASSED [ 75%]
+tests/test_entities.py::test_personne_leve_value_error[Rima Harrath-21-L'age doit etre un entier entre 3 et 100.] PASSED [ 77%]
+tests/test_entities.py::test_matiere_vide_leve_value_error[] PASSED      [ 80%]
+tests/test_entities.py::test_matiere_vide_leve_value_error[   ] PASSED   [ 83%]
+tests/test_entities.py::test_note_hors_bornes_leve_value_error[-1] PASSED [ 86%]
+tests/test_entities.py::test_note_hors_bornes_leve_value_error[20.5] PASSED [ 88%]
+tests/test_entities.py::test_note_hors_bornes_leve_value_error[99] PASSED [ 91%]
+tests/test_entities.py::test_professeur_sans_matiere_leve_value_error PASSED [ 94%]
+tests/test_entities.py::test_ecole_refuse_un_type_invalide PASSED        [ 97%]
+tests/test_entities.py::test_ecole_refuse_un_doublon_et_une_suppression_inconnue PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /home/user/gestion_ecole_RimaHarrath/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 36 passed, 1 warning in 0.37s =========================

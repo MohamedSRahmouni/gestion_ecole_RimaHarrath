@@ -83,3 +83,30 @@ python gestion_ecole.py
 ```
 
 Choisissez `0` pour quitter. Pour desactiver l’environnement virtuel apres avoir arrete l’application, utilisez `deactivate` (si vous l’avez active).
+
+## 6. Tests automatises
+
+Le projet est couvert par **36 tests** (`pytest`) : 24 tests unitaires sur le modele objet
+et 12 tests d'integration sur les pages et formulaires.
+
+```bash
+python -m pip install pytest
+python -m pytest -v
+```
+
+Resultat attendu : `36 passed`. La sortie complete est archivee dans
+`docs/resultats_pytest.txt`. Une demonstration commentee des concepts POO est egalement
+disponible :
+
+```bash
+python demo_poo.py
+```
+
+## 7. Documentation et presentation
+
+- `Presentation_POO_Gestion_Ecole_Rima_Harrath.pdf` : presentation du projet (19 pages) —
+  presentation, diagramme UML, explication des concepts (classe/objet, heritage,
+  encapsulation, polymorphisme, controle d'erreur), tests et execution.
+- `docs/Documentation_POO_Gestion_Ecole.md` : documentation technique complete.
+- `docs/generate_presentation.py` : regenere le PDF (`python -m pip install reportlab`
+  puis `python docs/generate_presentation.py`).

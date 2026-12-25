@@ -1,0 +1,17 @@
+$ python app.py
+Gestion Ecole : ouvrez http://localhost:8000
+INFO:     Started server process
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000
+
+200  GET /
+200  GET /mes-notes
+200  GET /etudiants
+200  GET /professeurs
+200  GET /ajouter
+200  GET /docs
+200  GET /openapi.json
+200  GET /static/css/style.css
+
+303  POST /ajouter/etudiant -> http://127.0.0.1:8000/ajouter?erreur=Erreur+%3A+Rima+Harrath+existe+deja.
+303  POST /ajouter/note     -> http://127.0.0.1:8000/ajouter?erreur=Erreur+%3A+La+note+doit+etre+comprise+entre+0+et+20.

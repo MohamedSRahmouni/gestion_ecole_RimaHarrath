@@ -3,11 +3,8 @@
 Remplace l'ancienne version Flask : memes routes, memes templates Jinja,
 meme branchement sur le code Python existant (entities/).
 
-Optionnel — persistance PostgreSQL :
-    1. executer  database.sql  sur votre base (psql -f database.sql)
-    2. definir  DATABASE_URL=postgresql://postgres:password@localhost:5432/gestion_ecole
-       (ou copier .env.example vers .env : les valeurs reelles y sont deja)
-    Sans DATABASE_URL, l'app tourne en memoire (donnees de demonstration).
+L'application fonctionne en memoire avec un jeu de donnees de demonstration :
+les ajouts, modifications et suppressions sont perdus au redemarrage.
 
 Lancement :
     .venv/bin/python app.py    puis ouvrir http://localhost:8000
@@ -20,7 +17,6 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.templating import Jinja2Templates
 
-import db
 from entities.ecole import Ecole
 from entities.etudiant import Etudiant
 from entities.professeur import Professeur
@@ -63,11 +59,11 @@ templates.env.globals["url_for"] = url_for
 
 
 # --------------------------------------------------------------------- #
-#  Initialisation : PostgreSQL si DATABASE_URL est defini, sinon demo
+#  Initialisation : ecole de demonstration en memoire
 # --------------------------------------------------------------------- #
 
 def creer_ecole_demo():
-    """Reconstitue l'ecole avec les memes donnees que database.sql."""
+    """Reconstitue l'ecole avec le jeu de donnees de demonstration."""
     ecole = Ecole("des Ingenieurs")
 
     professeurs = [
@@ -113,20 +109,7 @@ def creer_ecole_demo():
     return ecole
 
 
-def initialiser_ecole():
-    ecole = db.charger_ecole()
-    if ecole is not None:
-        print("[PostgreSQL] Ecole chargee depuis la base.")
-        return ecole
-    return creer_ecole_demo()
-
-
-ecole = initialiser_ecole()
-
-
-def persister():
-    """Sauvegarde dans PostgreSQL si DATABASE_URL est defini (sinon no-op)."""
-    db.sauvegarder_ecole(ecole)
+ecole = creer_ecole_demo()
 
 
 # --------------------------------------------------------------------- #
@@ -334,7 +317,6 @@ async def ajouter_etudiant(request: Request):
         nom = str(form["nom"]).strip()
         age = int(form["age"])
         ecole.ajouter_personne(Etudiant(nom, age))   # entities/ecole.py
-        persister()
         return rediriger(
             "/ajouter",
             succes=f"Etudiant « {nom} » ajoute avec succes.",
@@ -351,7 +333,6 @@ async def ajouter_professeur(request: Request):
         age = int(form["age"])
         matieres = str(form["matieres"]).split(",")
         ecole.ajouter_personne(Professeur(nom, age, matieres))
-        persister()
         return rediriger(
             "/ajouter",
             succes=f"Professeur « {nom} » ajoute avec succes.",
@@ -373,7 +354,6 @@ async def ajouter_note(request: Request):
             raise ValueError("Etudiant introuvable.")
 
         etudiant.ajouter_note(matiere, note)         # entities/etudiant.py
-        persister()
         return rediriger(
             "/ajouter",
             succes=(
@@ -391,7 +371,6 @@ async def supprimer(request: Request):
         form = await request.form()
         nom = str(form["nom"]).strip()
         ecole.supprimer_personne(nom)                # entities/ecole.py
-        persister()
         return rediriger("/etudiants", succes=f"Personne « {nom} » supprimee.")
     except (ValueError, TypeError, KeyError) as erreur:
         return rediriger("/etudiants", erreur=f"Erreur : {erreur}")

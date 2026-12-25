@@ -6,7 +6,6 @@ Application web en Python (FastAPI) pour gerer les etudiants, les professeurs et
 
 - **Python 3.10 ou plus recent** (3.11 recommande), avec `pip` et `venv`.
 - **Git** si vous souhaitez cloner le depot. Sinon, telechargez et decompressez le projet.
-- **PostgreSQL** avec les outils `psql` et `createdb` uniquement si vous souhaitez conserver les donnees entre les redemarrages. Il n’est pas necessaire pour essayer l’application : elle peut fonctionner en memoire avec des donnees de demonstration.
 
 ## 2. Recuperer le projet
 
@@ -73,48 +72,11 @@ Si le port 8000 est deja utilise, lancez le serveur sur un autre port puis ouvre
 python -m uvicorn app:app --port 8001
 ```
 
-Au premier lancement, sans PostgreSQL accessible, l’application utilise automatiquement les donnees de demonstration en memoire. Les ajouts, modifications et suppressions sont alors perdus au redemarrage. Le message `[PostgreSQL] Connexion impossible` dans le terminal est attendu si PostgreSQL n’est pas disponible ; il n’empeche pas le fonctionnement en memoire.
+L’application demarre avec un jeu de donnees de demonstration et fonctionne en memoire : les ajouts, modifications et suppressions sont conserves pendant la duree de la session mais sont perdus au redemarrage du serveur. Aucune base de donnees n’est requise.
 
-## 5. Facultatif : activer PostgreSQL
+## 5. Facultatif : lancer la version terminal
 
-Pour conserver les donnees, demarrez votre service PostgreSQL puis creez la base et importez le schema et les donnees d’exemple :
-
-```bash
-createdb -h localhost -U postgres -W gestion_ecole
-psql -h localhost -U postgres -d gestion_ecole -W -f database.sql
-```
-
-Ces commandes demandent le mot de passe du role `postgres`. Adaptez l’hote, le role ou le nom de la base a votre installation. Si la base `gestion_ecole` existe deja, ne relancez pas `createdb`.
-
-**Attention :** `database.sql` supprime et recree les tables et leurs donnees. Executez-le uniquement sur une base vide ou de test, ou si vous souhaitez volontairement reinitialiser les donnees.
-
-Copiez ensuite le modele de configuration :
-
-```bash
-# Linux / macOS
-cp .env.example .env
-```
-
-```powershell
-# Windows (PowerShell)
-Copy-Item .env.example .env
-```
-
-Ouvrez `.env` et modifiez `DATABASE_URL` avec vos propres identifiants si necessaire :
-
-```dotenv
-DATABASE_URL=postgresql://postgres:VOTRE_MOT_DE_PASSE@localhost:5432/gestion_ecole
-```
-
-Le fichier `.env` est ignore par Git : ne le partagez pas. L’application lit ce fichier automatiquement ; une variable d’environnement `DATABASE_URL` deja definie a priorite. Sans `.env` ni variable, elle tente aussi l’adresse locale par defaut (`postgres:password@localhost:5432/gestion_ecole`). Si la connexion ou la lecture echoue, elle revient aux donnees en memoire. Apres avoir importe le script et configure `.env`, relancez `python app.py` ; le message `[PostgreSQL] Ecole chargee depuis la base.` confirme le chargement depuis PostgreSQL.
-
-**Erreur `[PostgreSQL] Connexion impossible : 'utf-8' codec can't decode byte 0xe9 ...`** : le fichier `.env` n’est pas enregistre en UTF-8. C’est ce qui se passe quand on l’edite avec le Bloc-notes et qu’on choisit « ANSI » : l’accent « e » y est alors l’octet `0xE9`, qui n’existe pas en UTF-8. `db.py` relit aujourd’hui le fichier en UTF-8, puis en Windows-1252 et Latin-1, donc la connexion fonctionne quand meme ; pour faire disparaitre le message, enregistrez le fichier en UTF-8 (VS Code : barre de statut → encodage → **Save with Encoding** → **UTF-8**). Verifiez aussi que le mot de passe inscrit dans `DATABASE_URL` est le bon — les accents y sont autorises.
-
-Les autres messages `[PostgreSQL] ...` sont suivis d’une indication : `PostgreSQL n’est pas demarre` (demarrez le service), `verifiez le mot de passe` (voir `DATABASE_URL`) ou `la base n’existe pas encore` (relancez `createdb`). Tant que PostgreSQL n’est pas pret, l’application fonctionne avec les donnees de demonstration en memoire.
-
-## 6. Facultatif : lancer la version terminal
-
-Un menu interactif distinct est egalement disponible. Il fonctionne sans PostgreSQL et demarre avec une ecole vide ; ses donnees ne sont ni partagees avec le site ni conservees apres fermeture.
+Un menu interactif distinct est egalement disponible. Il fonctionne en memoire et demarre avec une ecole vide ; ses donnees ne sont ni partagees avec le site ni conservees apres fermeture.
 
 ```bash
 python gestion_ecole.py

@@ -2,7 +2,6 @@ from .personne import Personne
 
 
 class Professeur(Personne):
-    """Un professeur est une personne qui enseigne des matieres."""
 
     def __init__(self, nom, age, matieres):
         super().__init__(nom, age)

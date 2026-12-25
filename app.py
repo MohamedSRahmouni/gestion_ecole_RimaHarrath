@@ -1,10 +1,4 @@
-"""Application web « Gestion Ecole » — FastAPI.
-
-Remplace l'ancienne version Flask : memes routes, memes templates Jinja,
-meme branchement sur le code Python existant (entities/).
-
-L'application fonctionne en memoire avec un jeu de donnees de demonstration :
-les ajouts, modifications et suppressions sont perdus au redemarrage.
+"""Application web « Gestion Ecole »
 
 Lancement :
     .venv/bin/python app.py    puis ouvrir http://localhost:8000
@@ -387,4 +381,4 @@ if __name__ == "__main__":
 
     port = int(os.environ.get("PORT", 8000))
     print(f"Gestion Ecole : ouvrez http://localhost:{port} dans votre navigateur.", flush=True)
-    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info")

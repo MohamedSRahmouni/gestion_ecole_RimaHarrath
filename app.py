@@ -10,6 +10,7 @@ Lancement :
     .venv/bin/python app.py    puis ouvrir http://localhost:8000
 """
 
+from pathlib import Path
 from urllib.parse import urlencode
 
 from fastapi import FastAPI, Request
@@ -24,8 +25,9 @@ from entities.professeur import Professeur
 app = FastAPI(title="Gestion Ecole", docs_url="/docs", openapi_url="/openapi.json")
 
 # Templates Jinja + fichiers statiques (CSS)
-templates = Jinja2Templates(directory="frontend/templates")
-app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+templates = Jinja2Templates(directory=str(FRONTEND_DIR / "templates"))
+app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR / "static")), name="static")
 
 # Nom de l'etudiant « connecte » sur le front (structure cote etudiant)
 ETUDIANT_CONNECTE = "Rima Harrath"
@@ -384,4 +386,5 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("PORT", 8000))
-    uvicorn.run("app:app", host="0.0.0.0", port=port, log_level="warning")
+    print(f"Gestion Ecole : ouvrez http://localhost:{port} dans votre navigateur.", flush=True)
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")

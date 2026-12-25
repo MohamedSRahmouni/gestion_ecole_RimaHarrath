@@ -58,7 +58,7 @@ Avec l’environnement active :
 python app.py
 ```
 
-Ouvrez ensuite **http://localhost:8000** dans votre navigateur. La documentation interactive de l’API est disponible sur **http://localhost:8000/docs**. Laissez le terminal ouvert ; pour arreter le serveur, appuyez sur `Ctrl+C`.
+Attendez le message `Application startup complete` dans le terminal, puis ouvrez **http://localhost:8000** dans votre navigateur. Le terminal reste ouvert et attend les requetes : c’est normal. La documentation interactive de l’API est disponible sur **http://localhost:8000/docs**. Pour arreter le serveur, appuyez sur `Ctrl+C`.
 
 Pour le developpement, cette commande alternative redemarre le serveur automatiquement apres une modification du code :
 

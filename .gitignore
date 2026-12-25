@@ -4,3 +4,7 @@
 # Artefacts Python
 __pycache__/
 *.pyc
+entities/__pycache__/etudiant.cpython-311.pyc
+entities/__pycache__/etudiant.cpython-311.pyc
+entities/__pycache__/personne.cpython-311.pyc
+entities/__pycache__/professeur.cpython-311.pyc
